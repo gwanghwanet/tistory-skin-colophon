@@ -2,7 +2,7 @@
 <skin>
   <information>
     <name>Colophon</name>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <description><![CDATA[선으로 나눈 지면과 큰 회차 숫자, 본고딕으로 꾸민 에디토리얼 스킨. 긴 기술 글과 연재 글을 위한 자동 목차, 코드 하이라이트·복사, 표 가로 스크롤, 라이트/다크 모드를 지원합니다.]]></description>
     <license><![CDATA[MIT License — https://github.com/gwanghwanet/tistory-skin-colophon]]></license>
   </information>
@@ -51,7 +51,7 @@
       <variable>
         <name>accentColor</name>
         <label><![CDATA[강조 색상]]></label>
-        <description><![CDATA[Colophon은 테마별 강조색(라이트 #b5652a, 다크 #e0a36b)을 스킨이 정하므로 이 값은 쓰이지 않습니다. 색을 바꾸려면 style.css의 --ed-accent를 고치세요.]]></description>
+        <description><![CDATA[쓰이지 않는 옵션입니다 (이전 판과의 호환용). 강조색은 테마별로 스킨이 정합니다 (라이트 #b5652a, 다크 #e0a36b). 바꾸려면 style.css의 --accent·--ed-accent를 고치세요.]]></description>
         <type>COLOR</type>
         <option><![CDATA[]]></option>
         <value>#b5652a</value>
