@@ -19,7 +19,9 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap">
+  <!-- 글꼴: 화면 그리기를 막지 않게 미리 받아 두고 다 받으면 적용 (1.0.3). 600·800은 700·900으로 대신 -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"></noscript>
   <link rel="stylesheet" href="./style.css">
 </head>
 
@@ -63,7 +65,7 @@
 
 <!-- ===================== DRAWER (카테고리) ===================== -->
 <div class="drawer-backdrop" hidden></div>
-<aside class="drawer" id="drawer" aria-label="카테고리" aria-hidden="true">
+<aside class="drawer" id="drawer" aria-label="카테고리" aria-hidden="true" inert>
   <div class="drawer-head">
     <strong>카테고리</strong>
     <button type="button" class="icon-btn drawer-close" aria-label="닫기">

@@ -34,6 +34,7 @@ var COLOPHON = (function () {
     if (!drawer) return;
     drawer.classList.toggle('is-open', open);
     drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+    drawer.inert = !open;   /* 닫혀 있을 때 안의 링크로 포커스가 가지 않게 */
     if (backdrop) backdrop.hidden = !open;
     if (menuBtn) menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     body.classList.toggle('drawer-open', open);
