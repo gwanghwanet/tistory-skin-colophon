@@ -347,6 +347,14 @@
         var cards = document.querySelectorAll('.content > .post-card:not(.is-notice)');
         var img = cards.length && cards[0].querySelector('.pc-thumb img');
         if (img) { img.loading = 'eager'; img.setAttribute('fetchpriority', 'high'); }
+        /* 목록 썸네일은 화면에 216px 안팎으로 보이는데 티스토리가 750px(R750x0)로 줘서, 두 배 크기(R440x0)로 받는다 (1.1.1).
+           첫 글은 크게 보여 그대로 두고, 작은 크기를 받지 못하면 원래 주소로 되돌린다 */
+        Array.prototype.forEach.call(cards, function (card, i) {
+          var im = i > 0 && card.querySelector('.pc-thumb img'), orig = im && im.getAttribute('src');
+          if (!orig || orig.indexOf('/thumb/R750x0/') < 0) return;
+          im.onerror = function () { im.onerror = null; im.src = orig; };
+          im.src = orig.replace('/thumb/R750x0/', '/thumb/R440x0/');
+        });
         var page = parseInt(new URLSearchParams(location.search).get('page') || '1', 10);
         if (document.body.id === 'tt-body-index' && page <= 1 && cards.length > 2 && cards[0].querySelector('.pc-thumb')) {
           cards[0].classList.add('is-featured');
