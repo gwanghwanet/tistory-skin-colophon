@@ -2,7 +2,7 @@
 <skin>
   <information>
     <name>Colophon</name>
-    <version>1.0.3</version>
+    <version>1.0.4</version>
     <description><![CDATA[선으로 나눈 지면과 큰 회차 숫자, 본고딕으로 꾸민 에디토리얼 스킨. 긴 기술 글과 연재 글을 위한 자동 목차, 코드 하이라이트·복사, 표 가로 스크롤, 라이트/다크 모드를 지원합니다.]]></description>
     <license><![CDATA[MIT License — https://github.com/gwanghwanet/tistory-skin-colophon]]></license>
   </information>

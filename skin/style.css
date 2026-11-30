@@ -893,3 +893,6 @@ html[data-theme] .entry-content blockquote[data-ke-style="style3"] {
 
 /* 티스토리가 글 아래에 넣는 블로그 명함 카드: 바로 위 작성자 상자와 중복이고 테마 색을 따르지 않아 숨긴다 (1.0.2). 구독은 화면 아래 구독 버튼으로 */
 [data-tistory-react-app="Namecard"] { display: none !important; }
+
+/* 티스토리 하단 구독 버튼: 글자 대비 4.5:1 이상 (1.0.4, 버튼 바탕은 티스토리가 정하는 흰색) */
+.btn_menu_toolbar .txt_tool_id, .btn_menu_toolbar .txt_state { color: #1c1b19 !important; }

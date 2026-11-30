@@ -19,9 +19,10 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- 글꼴: 화면 그리기를 막지 않게 미리 받아 두고 다 받으면 적용 (1.0.3). 600·800은 700·900으로 대신 -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap"></noscript>
+  <!-- 글꼴: 화면 그리기를 막지 않게 미리 받아 두고 적용 (1.0.3). display=optional: 처음 0.1초 안에 오지 않으면 그 페이지는 기본 글꼴로 두어
+       글꼴이 늦게 바뀌며 화면이 밀리지 않게 함 (1.0.4, CLS). 600·800은 700·900으로 대신 -->
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;family=JetBrains+Mono:wght@400;600&amp;display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;family=JetBrains+Mono:wght@400;600&amp;display=optional"></noscript>
   <link rel="stylesheet" href="./style.css">
 </head>
 
@@ -291,6 +292,13 @@
         </div>
       </s_permalink_article_rep>
     </s_article_rep>
+    <script>
+      /* 목록 첫 글 썸네일은 첫 화면에 보이는 가장 큰 그림(LCP)이라 지연 로드하지 않고 먼저 받는다 (1.0.4) */
+      (function () {
+        var c = document.querySelector('.content > .post-card:not(.is-notice) .pc-thumb img');
+        if (c) { c.loading = 'eager'; c.setAttribute('fetchpriority', 'high'); }
+      })();
+    </script>
 
     <!-- 페이지(정적) -->
     <s_page_rep>
