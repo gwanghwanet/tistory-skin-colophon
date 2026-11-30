@@ -26,7 +26,7 @@
   --shadow: 0 1px 2px rgba(80, 70, 50, .04), 0 8px 24px rgba(80, 70, 50, .06);
   --radius: 16px;
   --header-h: 60px;
-  --font: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --mono: "JetBrains Mono", "D2Coding", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* 카테고리별 파스텔 톤: 배경 / 글자 */
@@ -896,3 +896,12 @@ html[data-theme] .entry-content blockquote[data-ke-style="style3"] {
 
 /* 티스토리 하단 구독 버튼: 글자 대비 4.5:1 이상 (1.0.4, 버튼 바탕은 티스토리가 정하는 흰색) */
 .btn_menu_toolbar .txt_tool_id, .btn_menu_toolbar .txt_state { color: #1c1b19 !important; }
+
+/* Pretendard 자간 (1.1.0): Noto Sans KR 기준의 좁은 자간을 Pretendard 폭에 맞게 조금 풂 */
+.hero-title, .post-title { letter-spacing: -.03em; }
+.pc-title, #tt-body-index .content > .post-card.is-featured .pc-title { letter-spacing: -.025em; }
+.entry-content h2 { letter-spacing: -.025em; }
+.brand, .profile-name, .sidebar .widget.profile .profile-name, .ab-name { letter-spacing: -.02em; }
+/* 소개 제목·설명: 글꼴이 바뀌어도 줄 수가 같게 폭을 정함 (1.1.0, 화면 밀림 방지). Pretendard가 좁아 한 줄로 줄어들던 것을 막음 */
+.hero-title { max-width: 14em; text-wrap: balance; }
+.hero-desc { text-wrap: balance; }

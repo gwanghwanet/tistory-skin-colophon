@@ -19,10 +19,13 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- 글꼴: 화면 그리기를 막지 않게 미리 받아 두고 적용 (1.0.3). display=optional: 처음 0.1초 안에 오지 않으면 그 페이지는 기본 글꼴로 두어
-       글꼴이 늦게 바뀌며 화면이 밀리지 않게 함 (1.0.4, CLS). 600·800은 700·900으로 대신 -->
-  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;family=JetBrains+Mono:wght@400;600&amp;display=optional" onload="this.onload=null;this.rel='stylesheet'">
-  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&amp;family=JetBrains+Mono:wght@400;600&amp;display=optional"></noscript>
+  <!-- 글꼴 (1.1.0): 본문은 Pretendard 가변 글꼴(화면에 나온 글자 묶음만 받음, images/pretendard.css), 코드는 JetBrains Mono.
+       둘 다 화면 그리기를 막지 않게 미리 받아 두고 적용. Pretendard는 swap(글자 묶음이 섞여 보이지 않게), 코드 글꼴은 optional.
+       티스토리 font.css가 'Noto Sans KR'을 자체 파일로 정의해 Google Noto와 겹치던 문제를 피함 -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" as="style" href="./images/pretendard.css" onload="this.onload=null;this.rel='stylesheet'">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=optional" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="./images/pretendard.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&amp;display=optional"></noscript>
   <link rel="stylesheet" href="./style.css">
 </head>
 
@@ -64,6 +67,20 @@
   </div>
 </header>
 
+<!-- 호수 띠: 마크업으로 두고 바로 아래 스크립트가 날짜·문구를 채움 (1.1.0, 스크립트가 나중에 끼워 넣어 화면이 밀리던 것 방지) -->
+<div class="ed-vol"><div class="container"><span class="ed-vol-date"></span><span class="ed-vol-text"></span></div></div>
+<script>
+  (function () {
+    var bt = document.querySelector('.brand-text');
+    if (bt) bt.innerHTML = bt.textContent.replace(/\.(\w+)$/, '<span class="dot-a">.</span>$1');
+    var M = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+    var d = new Date(), v = document.querySelector('.ed-vol'), c = document.getElementById('colophon-cfg'), p = {};
+    try { p = JSON.parse((c && c.getAttribute('data-preset')) || '{}') || {}; } catch (e) { p = {}; }
+    v.querySelector('.ed-vol-date').textContent = M[d.getMonth()] + ' ' + d.getFullYear();
+    v.querySelector('.ed-vol-text').textContent = (c && c.getAttribute('data-masthead')) || p.mastheadText || '';
+  })();
+</script>
+
 <!-- ===================== DRAWER (카테고리) ===================== -->
 <div class="drawer-backdrop" hidden></div>
 <aside class="drawer" id="drawer" aria-label="카테고리" aria-hidden="true" inert>
@@ -92,6 +109,33 @@
     <div class="hero-cats" data-hero-cats></div>
   </div>
 </section>
+<script>
+  /* 소개 아래 카테고리 줄: 그리기 전에 만들어 화면 밀림 방지 (1.1.0) */
+  (function () {
+    var hero = document.querySelector('.hero');
+    var page = parseInt(new URLSearchParams(location.search).get('page') || '1', 10);
+    if (document.body.id !== 'tt-body-index' || !hero) return;
+    if (page > 1) { hero.classList.add('is-hidden'); return; }
+    var chips = hero.querySelector('[data-hero-cats]'), tree = document.querySelector('.category-tree');
+    if (!chips || !tree) return;
+    var cnt = function (a) { var c = a.querySelector('.c_cnt'); var n = c ? parseInt(c.textContent.replace(/[^0-9]/g, ''), 10) : -1; return isNaN(n) ? -1 : n; };
+    Array.prototype.forEach.call(tree.querySelectorAll('.link_sub_item, .link_item'), function (a) {
+      var n = cnt(a);
+      if (n <= 0) return;
+      if (a.classList.contains('link_item') && a.parentNode.querySelector('.sub_category_list')) return;
+      var label = a.cloneNode(true), c = label.querySelector('.c_cnt');
+      if (c) c.remove();
+      Array.prototype.forEach.call(label.querySelectorAll('img'), function (i) { i.remove(); });
+      var chip = document.createElement('a');
+      chip.href = a.getAttribute('href');
+      chip.innerHTML = '<span></span><b></b>';
+      chip.firstChild.textContent = label.textContent.trim();
+      chip.lastChild.textContent = n;
+      chips.appendChild(chip);
+    });
+    chips.setAttribute('data-ready', '1');
+  })();
+</script>
 
 <!-- ===================== MAIN ===================== -->
 <div class="container layout" id="main">
@@ -293,10 +337,49 @@
       </s_permalink_article_rep>
     </s_article_rep>
     <script>
-      /* 목록 첫 글 썸네일은 첫 화면에 보이는 가장 큰 그림(LCP)이라 지연 로드하지 않고 먼저 받는다 (1.0.4) */
+      /* 글 목록·글 머리를 그리기 전에 정리 (1.1.0, 화면 밀림 방지)
+         - 목록 첫 글 썸네일은 첫 화면의 가장 큰 그림(LCP)이라 지연 로드하지 않고 먼저 받음 (1.0.4)
+         - 홈 첫 쪽: 첫 글을 대표 글로, 그 아래 "LATEST POSTS"
+         - 제목이 "… — 연재명 ④"로 끝나면 큰 회차 숫자 */
       (function () {
-        var c = document.querySelector('.content > .post-card:not(.is-notice) .pc-thumb img');
-        if (c) { c.loading = 'eager'; c.setAttribute('fetchpriority', 'high'); }
+        var CIRC = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳', RE = /\s*—\s*(.+?)\s*([①-⑳])\s*$/;
+        var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+        var cards = document.querySelectorAll('.content > .post-card:not(.is-notice)');
+        var img = cards.length && cards[0].querySelector('.pc-thumb img');
+        if (img) { img.loading = 'eager'; img.setAttribute('fetchpriority', 'high'); }
+        var page = parseInt(new URLSearchParams(location.search).get('page') || '1', 10);
+        if (document.body.id === 'tt-body-index' && page <= 1 && cards.length > 2 && cards[0].querySelector('.pc-thumb')) {
+          cards[0].classList.add('is-featured');
+          var label = document.createElement('p');
+          label.className = 'section-label';
+          label.textContent = 'LATEST POSTS';
+          cards[1].parentNode.insertBefore(label, cards[1]);
+        }
+        Array.prototype.forEach.call(document.querySelectorAll('.post-card .pc-title'), function (t) {
+          var m = t.textContent.match(RE);
+          if (!m) return;
+          t.textContent = t.textContent.replace(RE, '');
+          var k = document.createElement('div');
+          k.className = 'ed-no';
+          k.innerHTML = '<b>' + pad(CIRC.indexOf(m[2]) + 1) + '</b><span></span>';
+          k.lastChild.textContent = m[1];
+          t.before(k);
+        });
+        var title = document.querySelector('.post-title');
+        var m = title && title.textContent.match(RE);
+        if (m) {
+          var no = pad(CIRC.indexOf(m[2]) + 1), head = title.closest('.post-head');
+          title.textContent = title.textContent.replace(RE, '');
+          var sub = document.createElement('span');
+          sub.className = 'ed-sub';
+          sub.textContent = m[1] + ' 연재 · ' + no;
+          title.appendChild(sub);
+          head.classList.add('ed-head');
+          var big = document.createElement('div');
+          big.className = 'ed-big';
+          big.textContent = no;
+          head.prepend(big);
+        }
       })();
     </script>
 

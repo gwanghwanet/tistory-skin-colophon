@@ -66,37 +66,7 @@ var COLOPHON = (function () {
   /* ---------- 4. 홈: 히어로 카테고리 칩 + 대표 글 ---------- */
   var page = parseInt(new URLSearchParams(location.search).get('page') || '1', 10);
   if (body.id === 'tt-body-index') {
-    var hero = $('.hero');
-    if (page > 1 && hero) hero.classList.add('is-hidden');
-
-    var chips = $('[data-hero-cats]');
-    var firstTree = $('.sidebar .category-tree') || $('.category-tree');
-    if (chips && firstTree) {
-      $$('.link_sub_item, .link_item', firstTree).forEach(function (a) {
-        var n = countOf(a);
-        if (n <= 0) return;
-        var isParentWithKids = a.classList.contains('link_item') && a.parentNode.querySelector('.sub_category_list');
-        if (isParentWithKids) return; // 하위 카테고리를 대신 노출
-        var label = a.cloneNode(true);
-        var cnt = label.querySelector('.c_cnt'); if (cnt) cnt.remove();
-        $$('img', label).forEach(function (i) { i.remove(); });
-        var chip = doc.createElement('a');
-        chip.href = a.getAttribute('href');
-        chip.innerHTML = '<span></span><b></b>';
-        chip.firstChild.textContent = label.textContent.trim();
-        chip.lastChild.textContent = n;
-        chips.appendChild(chip);
-      });
-    }
-
-    var cards = $$('.content > .post-card:not(.is-notice)');
-    if (page <= 1 && cards.length > 2 && cards[0].querySelector('.pc-thumb')) {
-      cards[0].classList.add('is-featured');
-      var label2 = doc.createElement('p');
-      label2.className = 'section-label';
-      label2.textContent = 'LATEST POSTS';
-      cards[1].parentNode.insertBefore(label2, cards[1]);
-    }
+    /* 카테고리 줄·대표 글은 skin.html 인라인 스크립트가 그리기 전에 처리 (1.1.0) */
   }
 
   /* ---------- 푸터 연도 (올해로 자동 갱신) ---------- */
@@ -365,50 +335,4 @@ var COLOPHON = (function () {
   }
 })();
 
-/* ===== 에디토리얼 (2026-11-26): 워드마크, 호수 띠, 회차 숫자 ===== */
-(function () {
-  var CIRC = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
-  var RE = /\s*—\s*(.+?)\s*([①-⑳])\s*$/;
-  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
-
-  // 워드마크: 마지막 "." 강조
-  var bt = document.querySelector('.brand-text');
-  if (bt) bt.innerHTML = bt.textContent.replace(/\.(\w+)$/, '<span class="dot-a">.</span>$1');
-
-  // 헤더 아래 호수(VOL) 띠
-  var hd = document.querySelector('.site-header');
-  if (hd) {
-    var d = new Date(), M = ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
-    var v = document.createElement('div');
-    v.className = 'ed-vol';
-    v.innerHTML = '<div class="container"><span>' + M[d.getMonth()] + ' ' + d.getFullYear() + '</span><span>' + COLOPHON.esc(COLOPHON.masthead) + '</span></div>';
-    hd.after(v);
-  }
-
-  // 목록: 연재 글은 큰 회차 숫자
-  Array.prototype.forEach.call(document.querySelectorAll('.post-card .pc-title'), function (t) {
-    var m = t.textContent.match(RE);
-    if (!m) return;
-    var no = CIRC.indexOf(m[2]) + 1;
-    t.textContent = t.textContent.replace(RE, '');
-    var k = document.createElement('div');
-    k.className = 'ed-no';
-    k.innerHTML = '<b>' + pad(no) + '</b><span>' + m[1] + '</span>';
-    t.before(k);
-  });
-
-  // 글 머리: 큰 숫자 + 제목 분리
-  var title = document.querySelector('.post-title');
-  if (title) {
-    var m = title.textContent.match(RE);
-    if (m) {
-      var no = CIRC.indexOf(m[2]) + 1, head = title.closest('.post-head');
-      title.innerHTML = title.textContent.replace(RE, '') + '<span class="ed-sub">' + m[1] + ' 연재 · ' + pad(no) + '</span>';
-      head.classList.add('ed-head');
-      var big = document.createElement('div');
-      big.className = 'ed-big';
-      big.textContent = pad(no);
-      head.prepend(big);
-    }
-  }
-})();
+/* 에디토리얼 워드마크·호수 띠·회차 숫자는 skin.html 인라인 스크립트로 옮김 (1.1.0, 화면 밀림 방지) */

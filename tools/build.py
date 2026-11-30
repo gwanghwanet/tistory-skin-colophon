@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKIN = ROOT / 'skin'
-FILES = ['skin.html', 'style.css', 'index.xml', 'images/script.js',
+FILES = ['skin.html', 'style.css', 'index.xml', 'images/script.js', 'images/pretendard.css',
          'preview1600.jpg', 'preview560.jpg', 'preview256.jpg', 'preview.gif']
 TEXT_KEYS = ['heroKicker', 'heroTitle', 'heroDesc', 'profileDesc', 'techStack', 'githubUrl',
              'contactEmail', 'footerText', 'copyrightStart', 'mastheadText']

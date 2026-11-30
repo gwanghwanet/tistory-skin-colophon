@@ -1,8 +1,8 @@
 # Colophon
 
-**선으로 나눈 지면, 큰 회차 숫자, 굵은 본고딕.** 긴 기술 글과 연재 글을 위한 티스토리 에디토리얼 스킨입니다.
+**선으로 나눈 지면, 큰 회차 숫자, 굵은 Pretendard.** 긴 기술 글과 연재 글을 위한 티스토리 에디토리얼 스킨입니다.
 
-> Colophon is an editorial Tistory skin for long technical posts and series: ruled pages, large issue numbers and bold Noto Sans KR. Light (paper) by default, with a dark mode.
+> Colophon is an editorial Tistory skin for long technical posts and series: ruled pages, large issue numbers and bold Pretendard. Light (paper) by default, with a dark mode.
 
 ![Colophon 미리보기](skin/preview1600.jpg)
 
@@ -17,7 +17,7 @@
 - **자동 목차**(넓은 화면은 오른쪽 고정, 좁은 화면은 접이식), 읽기 진행 바, 표 가로 스크롤
 - **인용문**: 티스토리 기본 인용 스타일 1·2·3을 모두 같은 지면 스타일로 정리
 - **호수 띠**: 헤더 아래 `NOVEMBER 2026 · {문구}` 띠 (월·연도는 방문 날짜 기준으로 자동)
-- 글꼴: Noto Sans KR, JetBrains Mono (Google Fonts)
+- 글꼴: Pretendard 가변 글꼴(화면에 나온 글자만 받음, jsDelivr), JetBrains Mono(Google Fonts). 늦게 와도 화면이 밀리지 않게 불러옵니다
 
 ## 설치
 
@@ -79,4 +79,4 @@ tools/release_notes.py  CHANGELOG에서 릴리즈 노트 꺼내기
 ## 라이선스
 
 [MIT](LICENSE) © 2026 Gwanghwa.log
-글꼴(Noto Sans KR, JetBrains Mono)은 SIL Open Font License로 Google Fonts에서 불러옵니다. 코드 하이라이트(highlight.js)는 티스토리가 제공합니다.
+글꼴 Pretendard(© Kil Hyung-jin)와 JetBrains Mono는 SIL Open Font License 1.1이며, 각각 jsDelivr와 Google Fonts에서 불러옵니다. 코드 하이라이트(highlight.js)는 티스토리가 제공합니다.
