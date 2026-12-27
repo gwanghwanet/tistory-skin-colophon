@@ -340,9 +340,14 @@
       /* 글 목록·글 머리를 그리기 전에 정리 (1.1.0, 화면 밀림 방지)
          - 목록 첫 글 썸네일은 첫 화면의 가장 큰 그림(LCP)이라 지연 로드하지 않고 먼저 받음 (1.0.4)
          - 홈 첫 쪽: 첫 글을 대표 글로, 그 아래 "LATEST POSTS"
-         - 제목이 "… — 연재명 ④"로 끝나면 큰 회차 숫자 */
+         - 제목이 "… — 연재명 ④"로 끝나면 큰 회차 숫자. 원문자 ①~㊿(1~50)을 알아봄 (1.1.3)
+           유니코드에서 ①~⑳ U+2460~2473, ㉑~㉟ U+3251~325F, ㊱~㊿ U+32B1~32BF로 떨어져 있음 */
       (function () {
-        var CIRC = '①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳', RE = /\s*—\s*(.+?)\s*([①-⑳])\s*$/;
+        var RE = /\s*—\s*(.+?)\s*([\u2460-\u2473\u3251-\u325F\u32B1-\u32BF])\s*$/;
+        var circNo = function (ch) {
+          var c = ch.charCodeAt(0);
+          return c <= 0x2473 ? c - 0x2460 + 1 : c <= 0x325F ? c - 0x3251 + 21 : c - 0x32B1 + 36;
+        };
         var pad = function (n) { return (n < 10 ? '0' : '') + n; };
         var cards = document.querySelectorAll('.content > .post-card:not(.is-notice)');
         var img = cards.length && cards[0].querySelector('.pc-thumb img');
@@ -369,14 +374,14 @@
           t.textContent = t.textContent.replace(RE, '');
           var k = document.createElement('div');
           k.className = 'ed-no';
-          k.innerHTML = '<b>' + pad(CIRC.indexOf(m[2]) + 1) + '</b><span></span>';
+          k.innerHTML = '<b>' + pad(circNo(m[2])) + '</b><span></span>';
           k.lastChild.textContent = m[1];
           t.before(k);
         });
         var title = document.querySelector('.post-title');
         var m = title && title.textContent.match(RE);
         if (m) {
-          var no = pad(CIRC.indexOf(m[2]) + 1), head = title.closest('.post-head');
+          var no = pad(circNo(m[2])), head = title.closest('.post-head');
           title.textContent = title.textContent.replace(RE, '');
           var sub = document.createElement('span');
           sub.className = 'ed-sub';
